@@ -17,9 +17,15 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
       - name: Install Rye
+        shell: bash
         run: |
-          curl -sSf https://rye.astral.sh/get | bash
-          echo "$HOME/.rye/shims" >> $GITHUB_PATH
+          for attempt in 1 2 3; do
+            if curl -sSf https://rye.astral.sh/get | bash; then break; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            echo "Rye installation failed (attempt $attempt/3); retrying in 5 seconds."
+            sleep 5
+          done
+          echo "$HOME/.rye/shims" >> "$GITHUB_PATH"
         env:
           RYE_VERSION: '0.44.0'
           RYE_INSTALL_OPTION: '--yes'
