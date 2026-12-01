@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.6.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.5.0...v1.6.0) (2026-12-01)
+
+
+### Features
+
+* add typed decisions.create ([3cf4fcc](https://github.com/parallel-web/parallel-sdk-python/commit/3cf4fcc26fec4c7d98d5c380c1b249f9217aa482))
+* add typed decisions.create ([f374ac0](https://github.com/parallel-web/parallel-sdk-python/commit/f374ac0dde0ae25e7df3b265395ca2887d5a749a))
+
 ## [1.5.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.4.0...v1.5.0) (2026-11-24)
 
 
