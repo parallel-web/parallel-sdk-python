@@ -54,10 +54,11 @@ from .types.advanced_search_settings_param import AdvancedSearchSettingsParam
 from .types.advanced_extract_settings_param import AdvancedExtractSettingsParam
 
 if TYPE_CHECKING:
-    from .resources import beta, monitor, task_run, responses, task_group
+    from .resources import beta, monitor, task_run, decisions, responses, task_group
     from .resources.monitor import MonitorResource, AsyncMonitorResource
     from .resources.task_run import TaskRunResource, AsyncTaskRunResource
     from .resources.beta.beta import BetaResource, AsyncBetaResource
+    from .resources.decisions import DecisionsResource, AsyncDecisionsResource
     from .resources.task_group import TaskGroupResource, AsyncTaskGroupResource
     from .resources.responses.responses import ResponsesResource, AsyncResponsesResource
 
@@ -150,6 +151,15 @@ class Parallel(SyncAPIClient):
         from .resources.responses import ResponsesResource
 
         return ResponsesResource(self)
+
+    @cached_property
+    def decisions(self) -> DecisionsResource:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import DecisionsResource
+
+        return DecisionsResource(self)
 
     @cached_property
     def task_run(self) -> TaskRunResource:
@@ -550,6 +560,15 @@ class AsyncParallel(AsyncAPIClient):
         return AsyncResponsesResource(self)
 
     @cached_property
+    def decisions(self) -> AsyncDecisionsResource:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import AsyncDecisionsResource
+
+        return AsyncDecisionsResource(self)
+
+    @cached_property
     def task_run(self) -> AsyncTaskRunResource:
         """The Task API executes web research and extraction tasks.
 
@@ -897,6 +916,15 @@ class ParallelWithRawResponse:
         return ResponsesResourceWithRawResponse(self._client.responses)
 
     @cached_property
+    def decisions(self) -> decisions.DecisionsResourceWithRawResponse:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import DecisionsResourceWithRawResponse
+
+        return DecisionsResourceWithRawResponse(self._client.decisions)
+
+    @cached_property
     def task_run(self) -> task_run.TaskRunResourceWithRawResponse:
         """The Task API executes web research and extraction tasks.
 
@@ -979,6 +1007,15 @@ class AsyncParallelWithRawResponse:
         from .resources.responses import AsyncResponsesResourceWithRawResponse
 
         return AsyncResponsesResourceWithRawResponse(self._client.responses)
+
+    @cached_property
+    def decisions(self) -> decisions.AsyncDecisionsResourceWithRawResponse:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import AsyncDecisionsResourceWithRawResponse
+
+        return AsyncDecisionsResourceWithRawResponse(self._client.decisions)
 
     @cached_property
     def task_run(self) -> task_run.AsyncTaskRunResourceWithRawResponse:
@@ -1065,6 +1102,15 @@ class ParallelWithStreamedResponse:
         return ResponsesResourceWithStreamingResponse(self._client.responses)
 
     @cached_property
+    def decisions(self) -> decisions.DecisionsResourceWithStreamingResponse:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import DecisionsResourceWithStreamingResponse
+
+        return DecisionsResourceWithStreamingResponse(self._client.decisions)
+
+    @cached_property
     def task_run(self) -> task_run.TaskRunResourceWithStreamingResponse:
         """The Task API executes web research and extraction tasks.
 
@@ -1147,6 +1193,15 @@ class AsyncParallelWithStreamedResponse:
         from .resources.responses import AsyncResponsesResourceWithStreamingResponse
 
         return AsyncResponsesResourceWithStreamingResponse(self._client.responses)
+
+    @cached_property
+    def decisions(self) -> decisions.AsyncDecisionsResourceWithStreamingResponse:
+        """
+        Answer typed choice, score, and probability questions using current web evidence, with shared citations for the request.
+        """
+        from .resources.decisions import AsyncDecisionsResourceWithStreamingResponse
+
+        return AsyncDecisionsResourceWithStreamingResponse(self._client.decisions)
 
     @cached_property
     def task_run(self) -> task_run.AsyncTaskRunResourceWithStreamingResponse:

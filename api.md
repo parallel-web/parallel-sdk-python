@@ -31,6 +31,23 @@ Methods:
 
 # [Responses](src/parallel/resources/responses/api.md)
 
+# Decisions
+
+Types:
+
+```python
+from parallel.types import (
+    AdvancedDecisionSettings,
+    DecisionRequest,
+    DecisionResponse,
+    DecisionState,
+)
+```
+
+Methods:
+
+- <code title="post /v1/decisions">client.decisions.<a href="./src/parallel/resources/decisions.py">create</a>(\*\*<a href="src/parallel/types/decision_create_params.py">params</a>) -> <a href="./src/parallel/types/decision_response.py">DecisionResponse</a></code>
+
 # TaskRun
 
 Types:

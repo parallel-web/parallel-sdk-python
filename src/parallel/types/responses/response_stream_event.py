@@ -438,7 +438,7 @@ ResponseOutputItemAddedEventItemResponseMcpCallError: TypeAlias = Annotated[
 class ResponseOutputItemAddedEventItemResponseMcpCall(BaseModel):
     """
     One tool call the `parallel` model made on an MCP server: a server from
-    the request's `mcp` tools, or a partner enabled via `data_sources`.
+    the request's `mcp` tools, or a data partner the request enabled.
     `arguments` is the JSON-encoded input; `output` is the text the tool
     returned, or `error` the failure when the call did not succeed.
     """
@@ -1492,7 +1492,7 @@ ResponseOutputItemDoneEventItemResponseMcpCallError: TypeAlias = Annotated[
 class ResponseOutputItemDoneEventItemResponseMcpCall(BaseModel):
     """
     One tool call the `parallel` model made on an MCP server: a server from
-    the request's `mcp` tools, or a partner enabled via `data_sources`.
+    the request's `mcp` tools, or a data partner the request enabled.
     `arguments` is the JSON-encoded input; `output` is the text the tool
     returned, or `error` the failure when the call did not succeed.
     """

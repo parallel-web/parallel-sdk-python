@@ -22,7 +22,7 @@ class AdvancedMonitorSettings(BaseModel):
     ignored, dot segments are normalized, and other percent-encoded path spelling is
     preserved. Entries omit schemes, ports, query strings, and fragments. A source
     must match include_domains, when set, and must not match exclude_domains. Use
-    exclude_domains to block a subdomain or path of an allowed domain. Only the same
-    entry in both lists fails validation, compared after lowercasing the domain and
-    dropping a leading www. and a trailing slash.
+    exclude_domains to block a subdomain or path of an allowed domain. An entry
+    present in both lists after normalization is excluded; Search and Task API
+    responses include a warning.
     """

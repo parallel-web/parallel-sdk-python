@@ -36,6 +36,7 @@ from .task_spec_param import TaskSpecParam as TaskSpecParam
 from .extract_response import ExtractResponse as ExtractResponse
 from .mcp_server_param import McpServerParam as McpServerParam
 from .auto_schema_param import AutoSchemaParam as AutoSchemaParam
+from .decision_response import DecisionResponse as DecisionResponse
 from .json_schema_param import JsonSchemaParam as JsonSchemaParam
 from .task_group_status import TaskGroupStatus as TaskGroupStatus
 from .text_schema_param import TextSchemaParam as TextSchemaParam
@@ -44,6 +45,7 @@ from .fetch_policy_param import FetchPolicyParam as FetchPolicyParam
 from .monitor_error_event import MonitorErrorEvent as MonitorErrorEvent
 from .monitor_list_params import MonitorListParams as MonitorListParams
 from .client_search_params import ClientSearchParams as ClientSearchParams
+from .decision_state_param import DecisionStateParam as DecisionStateParam
 from .task_run_json_output import TaskRunJsonOutput as TaskRunJsonOutput
 from .task_run_text_output import TaskRunTextOutput as TaskRunTextOutput
 from .client_extract_params import ClientExtractParams as ClientExtractParams
@@ -52,6 +54,7 @@ from .monitor_events_params import MonitorEventsParams as MonitorEventsParams
 from .monitor_update_params import MonitorUpdateParams as MonitorUpdateParams
 from .monitor_webhook_param import MonitorWebhookParam as MonitorWebhookParam
 from .task_run_source_stats import TaskRunSourceStats as TaskRunSourceStats
+from .decision_create_params import DecisionCreateParams as DecisionCreateParams
 from .excerpt_settings_param import ExcerptSettingsParam as ExcerptSettingsParam
 from .monitor_snapshot_event import MonitorSnapshotEvent as MonitorSnapshotEvent
 from .parsed_task_run_result import ParsedTaskRunResult as ParsedTaskRunResult
@@ -81,6 +84,7 @@ from .advanced_extract_settings_param import AdvancedExtractSettingsParam as Adv
 from .advanced_monitor_settings_param import AdvancedMonitorSettingsParam as AdvancedMonitorSettingsParam
 from .monitor_snapshot_settings_param import MonitorSnapshotSettingsParam as MonitorSnapshotSettingsParam
 from .task_run_progress_message_event import TaskRunProgressMessageEvent as TaskRunProgressMessageEvent
+from .advanced_decision_settings_param import AdvancedDecisionSettingsParam as AdvancedDecisionSettingsParam
 from .monitor_snapshot_response_settings import MonitorSnapshotResponseSettings as MonitorSnapshotResponseSettings
 from .monitor_event_stream_settings_param import MonitorEventStreamSettingsParam as MonitorEventStreamSettingsParam
 from .monitor_event_stream_response_settings import (

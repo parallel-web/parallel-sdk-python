@@ -14,7 +14,7 @@ class Warning(BaseModel):
     message: str
     """Human-readable message."""
 
-    type: Literal["spec_validation_warning", "input_validation_warning", "warning"]
+    type: Literal["spec_validation_warning", "input_validation_warning", "deprecation_warning", "warning"]
     """Type of warning.
 
     Note that adding new warning types is considered a backward-compatible change.

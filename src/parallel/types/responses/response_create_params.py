@@ -256,15 +256,15 @@ class ToolResponseWebSearchToolFilters(TypedDict, total=False):
     """
 
     allowed_domains: Optional[SequenceNotStr[str]]
-    """Only sources on these domains (and their subdomains) are used.
+    """Only sources matching these entries are used.
 
-    Maps to `source_policy.include_domains`.
+    Maps to `source_policy.include_domains` and follows its rules.
     """
 
     blocked_domains: Optional[SequenceNotStr[str]]
-    """
-    Sources on these domains (and their subdomains) are excluded, also inside
-    `allowed_domains`. Maps to `source_policy.exclude_domains`.
+    """Sources matching these entries are excluded, also inside `allowed_domains`.
+
+    Maps to `source_policy.exclude_domains` and follows its rules.
     """
 
 
@@ -328,8 +328,8 @@ class ToolResponseMcpTool(TypedDict, total=False):
     server_label: Required[str]
     """Name for this server.
 
-    Appears as `server_label` on its `mcp_call` items and must not collide with a
-    `data_sources` partner name.
+    Appears as `server_label` on its `mcp_call` items and must not collide with an
+    enabled data partner's name.
     """
 
     server_url: Required[str]

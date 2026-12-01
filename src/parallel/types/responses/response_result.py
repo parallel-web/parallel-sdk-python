@@ -351,7 +351,7 @@ OutputResponseMcpCallError: TypeAlias = Annotated[
 class OutputResponseMcpCall(BaseModel):
     """
     One tool call the `parallel` model made on an MCP server: a server from
-    the request's `mcp` tools, or a partner enabled via `data_sources`.
+    the request's `mcp` tools, or a data partner the request enabled.
     `arguments` is the JSON-encoded input; `output` is the text the tool
     returned, or `error` the failure when the call did not succeed.
     """
@@ -740,15 +740,15 @@ class ToolResponseWebSearchToolFilters(BaseModel):
     """
 
     allowed_domains: Optional[List[str]] = None
-    """Only sources on these domains (and their subdomains) are used.
+    """Only sources matching these entries are used.
 
-    Maps to `source_policy.include_domains`.
+    Maps to `source_policy.include_domains` and follows its rules.
     """
 
     blocked_domains: Optional[List[str]] = None
-    """
-    Sources on these domains (and their subdomains) are excluded, also inside
-    `allowed_domains`. Maps to `source_policy.exclude_domains`.
+    """Sources matching these entries are excluded, also inside `allowed_domains`.
+
+    Maps to `source_policy.exclude_domains` and follows its rules.
     """
 
 
@@ -812,8 +812,8 @@ class ToolResponseMcpTool(BaseModel):
     server_label: str
     """Name for this server.
 
-    Appears as `server_label` on its `mcp_call` items and must not collide with a
-    `data_sources` partner name.
+    Appears as `server_label` on its `mcp_call` items and must not collide with an
+    enabled data partner's name.
     """
 
     server_url: str

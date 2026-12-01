@@ -16,6 +16,14 @@ from .task_run import (
     TaskRunResourceWithStreamingResponse,
     AsyncTaskRunResourceWithStreamingResponse,
 )
+from .decisions import (
+    DecisionsResource,
+    AsyncDecisionsResource,
+    DecisionsResourceWithRawResponse,
+    AsyncDecisionsResourceWithRawResponse,
+    DecisionsResourceWithStreamingResponse,
+    AsyncDecisionsResourceWithStreamingResponse,
+)
 from .task_group import (
     TaskGroupResource,
     AsyncTaskGroupResource,
@@ -26,6 +34,12 @@ from .task_group import (
 )
 
 __all__ = [
+    "DecisionsResource",
+    "AsyncDecisionsResource",
+    "DecisionsResourceWithRawResponse",
+    "AsyncDecisionsResourceWithRawResponse",
+    "DecisionsResourceWithStreamingResponse",
+    "AsyncDecisionsResourceWithStreamingResponse",
     "TaskRunResource",
     "AsyncTaskRunResource",
     "TaskRunResourceWithRawResponse",
