@@ -57,7 +57,6 @@ from .task_run_source_stats import TaskRunSourceStats as TaskRunSourceStats
 from .decision_create_params import DecisionCreateParams as DecisionCreateParams
 from .excerpt_settings_param import ExcerptSettingsParam as ExcerptSettingsParam
 from .monitor_snapshot_event import MonitorSnapshotEvent as MonitorSnapshotEvent
-from .parsed_task_run_result import ParsedTaskRunResult as ParsedTaskRunResult
 from .task_advanced_settings import TaskAdvancedSettings as TaskAdvancedSettings
 from .task_run_create_params import TaskRunCreateParams as TaskRunCreateParams
 from .task_run_result_params import TaskRunResultParams as TaskRunResultParams
@@ -93,3 +92,6 @@ from .monitor_event_stream_response_settings import (
 from .update_monitor_event_stream_settings_param import (
     UpdateMonitorEventStreamSettingsParam as UpdateMonitorEventStreamSettingsParam,
 )
+
+# Custom exports (kept at bottom to avoid merge conflicts with Stainless codegen)
+from .parsed_task_run_result import ParsedTaskRunResult as ParsedTaskRunResult  # isort: skip
