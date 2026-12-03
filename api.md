@@ -1,7 +1,13 @@
 # Shared Types
 
 ```python
-from parallel.types import ErrorObject, ErrorResponse, SourcePolicy, Warning
+from parallel.types import (
+    AdvancedVerticalSearchSettings,
+    ErrorObject,
+    ErrorResponse,
+    SourcePolicy,
+    Warning,
+)
 ```
 
 # Parallel
@@ -47,6 +53,92 @@ from parallel.types import (
 Methods:
 
 - <code title="post /v1/decisions">client.decisions.<a href="./src/parallel/resources/decisions.py">create</a>(\*\*<a href="src/parallel/types/decision_create_params.py">params</a>) -> <a href="./src/parallel/types/decision_response.py">DecisionResponse</a></code>
+
+# Flights
+
+Types:
+
+```python
+from parallel.types import (
+    AdvancedFlightSearchSettings,
+    FlightLayoverResult,
+    FlightLegResult,
+    FlightSearchRequest,
+    FlightSearchResponse,
+    FlightSearchResult,
+    FlightSegmentResult,
+    HourWindow,
+)
+```
+
+Methods:
+
+- <code title="post /v1/flights/search">client.flights.<a href="./src/parallel/resources/flights.py">search</a>(\*\*<a href="src/parallel/types/flight_search_params.py">params</a>) -> <a href="./src/parallel/types/flight_search_response.py">FlightSearchResponse</a></code>
+
+# Hotels
+
+Types:
+
+```python
+from parallel.types import HotelOffer, HotelSearchRequest, HotelSearchResponse, HotelSearchResult
+```
+
+Methods:
+
+- <code title="post /v1/hotels/search">client.hotels.<a href="./src/parallel/resources/hotels.py">search</a>(\*\*<a href="src/parallel/types/hotel_search_params.py">params</a>) -> <a href="./src/parallel/types/hotel_search_response.py">HotelSearchResponse</a></code>
+
+# Images
+
+Types:
+
+```python
+from parallel.types import (
+    AdvancedImageSearchSettings,
+    ImageSearchRequest,
+    ImageSearchResponse,
+    ImageSearchResult,
+)
+```
+
+Methods:
+
+- <code title="post /v1/images/search">client.images.<a href="./src/parallel/resources/images.py">search</a>(\*\*<a href="src/parallel/types/image_search_params.py">params</a>) -> <a href="./src/parallel/types/image_search_response.py">ImageSearchResponse</a></code>
+
+# Places
+
+Types:
+
+```python
+from parallel.types import (
+    HourInterval,
+    PlaceSearchRequest,
+    PlaceSearchResponse,
+    PlaceSearchResult,
+    WeeklyHours,
+)
+```
+
+Methods:
+
+- <code title="post /v1/places/search">client.places.<a href="./src/parallel/resources/places.py">search</a>(\*\*<a href="src/parallel/types/place_search_params.py">params</a>) -> <a href="./src/parallel/types/place_search_response.py">PlaceSearchResponse</a></code>
+
+# Shopping
+
+Types:
+
+```python
+from parallel.types import (
+    AdvancedProductSearchSettings,
+    ProductOffer,
+    ProductSearchRequest,
+    ProductSearchResponse,
+    ProductSearchResult,
+)
+```
+
+Methods:
+
+- <code title="post /v1/shopping/search">client.shopping.<a href="./src/parallel/resources/shopping.py">search</a>(\*\*<a href="src/parallel/types/shopping_search_params.py">params</a>) -> <a href="./src/parallel/types/product_search_response.py">ProductSearchResponse</a></code>
 
 # TaskRun
 

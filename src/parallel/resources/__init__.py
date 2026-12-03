@@ -1,5 +1,37 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
+from .hotels import (
+    HotelsResource,
+    AsyncHotelsResource,
+    HotelsResourceWithRawResponse,
+    AsyncHotelsResourceWithRawResponse,
+    HotelsResourceWithStreamingResponse,
+    AsyncHotelsResourceWithStreamingResponse,
+)
+from .images import (
+    ImagesResource,
+    AsyncImagesResource,
+    ImagesResourceWithRawResponse,
+    AsyncImagesResourceWithRawResponse,
+    ImagesResourceWithStreamingResponse,
+    AsyncImagesResourceWithStreamingResponse,
+)
+from .places import (
+    PlacesResource,
+    AsyncPlacesResource,
+    PlacesResourceWithRawResponse,
+    AsyncPlacesResourceWithRawResponse,
+    PlacesResourceWithStreamingResponse,
+    AsyncPlacesResourceWithStreamingResponse,
+)
+from .flights import (
+    FlightsResource,
+    AsyncFlightsResource,
+    FlightsResourceWithRawResponse,
+    AsyncFlightsResourceWithRawResponse,
+    FlightsResourceWithStreamingResponse,
+    AsyncFlightsResourceWithStreamingResponse,
+)
 from .monitor import (
     MonitorResource,
     AsyncMonitorResource,
@@ -7,6 +39,14 @@ from .monitor import (
     AsyncMonitorResourceWithRawResponse,
     MonitorResourceWithStreamingResponse,
     AsyncMonitorResourceWithStreamingResponse,
+)
+from .shopping import (
+    ShoppingResource,
+    AsyncShoppingResource,
+    ShoppingResourceWithRawResponse,
+    AsyncShoppingResourceWithRawResponse,
+    ShoppingResourceWithStreamingResponse,
+    AsyncShoppingResourceWithStreamingResponse,
 )
 from .task_run import (
     TaskRunResource,
@@ -40,6 +80,36 @@ __all__ = [
     "AsyncDecisionsResourceWithRawResponse",
     "DecisionsResourceWithStreamingResponse",
     "AsyncDecisionsResourceWithStreamingResponse",
+    "FlightsResource",
+    "AsyncFlightsResource",
+    "FlightsResourceWithRawResponse",
+    "AsyncFlightsResourceWithRawResponse",
+    "FlightsResourceWithStreamingResponse",
+    "AsyncFlightsResourceWithStreamingResponse",
+    "HotelsResource",
+    "AsyncHotelsResource",
+    "HotelsResourceWithRawResponse",
+    "AsyncHotelsResourceWithRawResponse",
+    "HotelsResourceWithStreamingResponse",
+    "AsyncHotelsResourceWithStreamingResponse",
+    "ImagesResource",
+    "AsyncImagesResource",
+    "ImagesResourceWithRawResponse",
+    "AsyncImagesResourceWithRawResponse",
+    "ImagesResourceWithStreamingResponse",
+    "AsyncImagesResourceWithStreamingResponse",
+    "PlacesResource",
+    "AsyncPlacesResource",
+    "PlacesResourceWithRawResponse",
+    "AsyncPlacesResourceWithRawResponse",
+    "PlacesResourceWithStreamingResponse",
+    "AsyncPlacesResourceWithStreamingResponse",
+    "ShoppingResource",
+    "AsyncShoppingResource",
+    "ShoppingResourceWithRawResponse",
+    "AsyncShoppingResourceWithRawResponse",
+    "ShoppingResourceWithStreamingResponse",
+    "AsyncShoppingResourceWithStreamingResponse",
     "TaskRunResource",
     "AsyncTaskRunResource",
     "TaskRunResourceWithRawResponse",

@@ -36,11 +36,11 @@ class SourcePolicy(BaseModel):
     youtube.com/shorts), or bare domain extensions (e.g., .gov, .edu, .co.uk).
     `*.example.com` matches only subdomains of `example.com`, not `example.com`
     itself or `www.example.com` (which counts as `example.com`); to also exclude
-    those, add `example.com`. One or more trailing `/*` match the whole path prefix.
-    A middle segment that is exactly `*` (`/docs/*/api`) matches one non-empty
-    segment. A `*` inside a segment (`/docs/v*/api`) matches literally. `-site:`
-    operators in queries follow the same rules. The combined number of entries in
-    include_domains and exclude_domains cannot exceed 200.
+    those, add `example.com`. One or more trailing `/*` match the path prefix and
+    its descendants. A middle segment that is exactly `*` (`/docs/*/api`) matches
+    one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches
+    literally. `-site:` operators in queries follow the same rules. The combined
+    number of entries in include_domains and exclude_domains cannot exceed 200.
     """
 
     include_domains: Optional[List[str]] = None
@@ -50,8 +50,9 @@ class SourcePolicy(BaseModel):
     (e.g., wikipedia.org), domain/path prefixes (e.g., docs.python.org/3), or bare
     domain extensions (e.g., .gov, .edu, .co.uk). `*.example.com` matches only
     subdomains of `example.com`, not `example.com` itself or `www.example.com`
-    (which counts as `example.com`). One or more trailing `/*` match the whole path
-    prefix. Every other path `*` matches literally, whether it is a whole segment
-    (`/docs/*/api`) or part of a segment (`/docs/v*/api`). The combined number of
-    entries in include_domains and exclude_domains cannot exceed 200.
+    (which counts as `example.com`). One or more trailing `/*` match the path prefix
+    and its descendants. A middle segment that is exactly `*` (`/docs/*/api`)
+    matches one non-empty segment. A `*` inside a segment (`/docs/v*/api`) matches
+    literally. The combined number of entries in include_domains and exclude_domains
+    cannot exceed 200.
     """
