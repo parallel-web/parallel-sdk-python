@@ -1,5 +1,24 @@
 # Changelog
 
+## [1.7.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.6.0...v1.7.0) (2026-12-03)
+
+
+### Features
+
+* add flights, hotels, images, places, and shopping search APIs ([fae1a9e](https://github.com/parallel-web/parallel-sdk-python/commit/fae1a9e92379322c61f695e3c5dd52da01e7e0ce))
+
+
+### Bug Fixes
+
+* **ci:** retry dependency downloads ([9f5b731](https://github.com/parallel-web/parallel-sdk-python/commit/9f5b7317f42f3e8bb04f7c263ee98d0ab433e55d))
+
+
+### Chores
+
+* **ci:** retry Rye install on transient download failures ([7b7c384](https://github.com/parallel-web/parallel-sdk-python/commit/7b7c384a79c21675be6ff5638f8ae7b772cd3864))
+* keep ParsedTaskRunResult export at end of types/__init__.py ([daf95c5](https://github.com/parallel-web/parallel-sdk-python/commit/daf95c5b8e370f71c8b9ab640350a6c2e6ad8ce8))
+* keep ParsedTaskRunResult export at end of types/__init__.py ([be31230](https://github.com/parallel-web/parallel-sdk-python/commit/be31230a6d2699e2c1b3eafbe5cb225c4bb4d3d0))
+
 ## [1.6.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.5.0...v1.6.0) (2026-12-01)
 
 
