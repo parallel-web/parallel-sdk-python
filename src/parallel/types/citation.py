@@ -10,14 +10,11 @@ __all__ = ["Citation"]
 class Citation(BaseModel):
     """A citation for a task output."""
 
+    excerpts: List[str]
+    """Excerpts from the citation supporting the output. Empty when there are none."""
+
     url: str
     """URL of the citation."""
-
-    excerpts: Optional[List[str]] = None
-    """Excerpts from the citation supporting the output.
-
-    Only certain processors provide excerpts.
-    """
 
     title: Optional[str] = None
     """Title of the citation."""

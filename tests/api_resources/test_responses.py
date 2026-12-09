@@ -9,6 +9,7 @@ import pytest
 
 from parallel import Parallel, AsyncParallel
 from tests.utils import assert_matches_type
+from parallel._utils import parse_datetime
 from parallel.types.responses import ResponseResult
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
@@ -35,6 +36,12 @@ class TestResponses:
                 "excluded": ["string"],
                 "free": ["string"],
                 "pay_per_use": ["string"],
+            },
+            fetch_policy={
+                "as_of": parse_datetime("2026-07-01T12:00:00Z"),
+                "disable_cache_fallback": True,
+                "max_age_seconds": 86400,
+                "timeout_seconds": 60,
             },
             instructions="instructions",
             metadata={"foo": "string"},
@@ -111,6 +118,12 @@ class TestResponses:
                 "excluded": ["string"],
                 "free": ["string"],
                 "pay_per_use": ["string"],
+            },
+            fetch_policy={
+                "as_of": parse_datetime("2026-07-01T12:00:00Z"),
+                "disable_cache_fallback": True,
+                "max_age_seconds": 86400,
+                "timeout_seconds": 60,
             },
             instructions="instructions",
             metadata={"foo": "string"},
@@ -192,6 +205,12 @@ class TestAsyncResponses:
                 "free": ["string"],
                 "pay_per_use": ["string"],
             },
+            fetch_policy={
+                "as_of": parse_datetime("2026-07-01T12:00:00Z"),
+                "disable_cache_fallback": True,
+                "max_age_seconds": 86400,
+                "timeout_seconds": 60,
+            },
             instructions="instructions",
             metadata={"foo": "string"},
             previous_response_id="previous_response_id",
@@ -267,6 +286,12 @@ class TestAsyncResponses:
                 "excluded": ["string"],
                 "free": ["string"],
                 "pay_per_use": ["string"],
+            },
+            fetch_policy={
+                "as_of": parse_datetime("2026-07-01T12:00:00Z"),
+                "disable_cache_fallback": True,
+                "max_age_seconds": 86400,
+                "timeout_seconds": 60,
             },
             instructions="instructions",
             metadata={"foo": "string"},

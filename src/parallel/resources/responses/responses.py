@@ -20,6 +20,7 @@ from ..._response import (
 from ..._streaming import Stream, AsyncStream
 from ..._base_client import make_request_options
 from ...types.responses import response_create_params
+from ...types.fetch_policy_param import FetchPolicyParam
 from ...types.responses.response_result import ResponseResult
 from ...types.responses.response_stream_event import ResponseStreamEvent
 
@@ -63,6 +64,7 @@ class ResponsesResource(SyncAPIResource):
         model: str,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -112,6 +114,8 @@ class ResponsesResource(SyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -156,6 +160,7 @@ class ResponsesResource(SyncAPIResource):
         stream: Literal[True],
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -206,6 +211,8 @@ class ResponsesResource(SyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -248,6 +255,7 @@ class ResponsesResource(SyncAPIResource):
         stream: bool,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -298,6 +306,8 @@ class ResponsesResource(SyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -339,6 +349,7 @@ class ResponsesResource(SyncAPIResource):
         model: str,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -361,6 +372,7 @@ class ResponsesResource(SyncAPIResource):
                     "model": model,
                     "background": background,
                     "data_sources": data_sources,
+                    "fetch_policy": fetch_policy,
                     "instructions": instructions,
                     "metadata": metadata,
                     "previous_response_id": previous_response_id,
@@ -419,6 +431,7 @@ class AsyncResponsesResource(AsyncAPIResource):
         model: str,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -468,6 +481,8 @@ class AsyncResponsesResource(AsyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -512,6 +527,7 @@ class AsyncResponsesResource(AsyncAPIResource):
         stream: Literal[True],
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -562,6 +578,8 @@ class AsyncResponsesResource(AsyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -604,6 +622,7 @@ class AsyncResponsesResource(AsyncAPIResource):
         stream: bool,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -654,6 +673,8 @@ class AsyncResponsesResource(AsyncAPIResource):
               `medium` (the default) or `high`. A partner name must not collide with an `mcp`
               tool's `server_label`.
 
+          fetch_policy: Policy for live fetching web results.
+
           instructions: System instructions for the model.
 
           metadata: Arbitrary key-value pairs, echoed back on the Response object. Useful for
@@ -695,6 +716,7 @@ class AsyncResponsesResource(AsyncAPIResource):
         model: str,
         background: Optional[bool] | Omit = omit,
         data_sources: Optional[response_create_params.DataSources] | Omit = omit,
+        fetch_policy: Optional[FetchPolicyParam] | Omit = omit,
         instructions: Optional[str] | Omit = omit,
         metadata: Optional[Dict[str, str]] | Omit = omit,
         previous_response_id: Optional[str] | Omit = omit,
@@ -717,6 +739,7 @@ class AsyncResponsesResource(AsyncAPIResource):
                     "model": model,
                     "background": background,
                     "data_sources": data_sources,
+                    "fetch_policy": fetch_policy,
                     "instructions": instructions,
                     "metadata": metadata,
                     "previous_response_id": previous_response_id,

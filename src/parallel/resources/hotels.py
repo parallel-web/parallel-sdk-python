@@ -60,7 +60,7 @@ class HotelsResource(SyncAPIResource):
         *,
         check_in_date: Union[str, date],
         check_out_date: Union[str, date],
-        location: str,
+        location: hotel_search_params.Location,
         adults: int | Omit = omit,
         advanced_settings: Optional[AdvancedVerticalSearchSettings] | Omit = omit,
         children_ages: Iterable[int] | Omit = omit,
@@ -91,7 +91,10 @@ class HotelsResource(SyncAPIResource):
 
           check_out_date: Check-out date, `YYYY-MM-DD`. At most 30 nights after `check_in_date`.
 
-          location: Where to stay: a city, neighborhood, landmark or address.
+          location: Where to stay: a location named in a known country, such as a city,
+              neighborhood, landmark, address or one hotel's name, or the coordinates to stay
+              near. Set coordinates only when they are known, never estimated. The string
+              form, a place name without a country, is deprecated.
 
           adults: Adult guests.
 
@@ -201,7 +204,7 @@ class AsyncHotelsResource(AsyncAPIResource):
         *,
         check_in_date: Union[str, date],
         check_out_date: Union[str, date],
-        location: str,
+        location: hotel_search_params.Location,
         adults: int | Omit = omit,
         advanced_settings: Optional[AdvancedVerticalSearchSettings] | Omit = omit,
         children_ages: Iterable[int] | Omit = omit,
@@ -232,7 +235,10 @@ class AsyncHotelsResource(AsyncAPIResource):
 
           check_out_date: Check-out date, `YYYY-MM-DD`. At most 30 nights after `check_in_date`.
 
-          location: Where to stay: a city, neighborhood, landmark or address.
+          location: Where to stay: a location named in a known country, such as a city,
+              neighborhood, landmark, address or one hotel's name, or the coordinates to stay
+              near. Set coordinates only when they are known, never estimated. The string
+              form, a place name without a country, is deprecated.
 
           adults: Adult guests.
 

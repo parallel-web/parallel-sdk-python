@@ -7,6 +7,8 @@ from .shared import (
     ErrorObject as ErrorObject,
     SourcePolicy as SourcePolicy,
     ErrorResponse as ErrorResponse,
+    NamedPlaceLocation as NamedPlaceLocation,
+    CoordinatesLocation as CoordinatesLocation,
     AdvancedVerticalSearchSettings as AdvancedVerticalSearchSettings,
 )
 from .monitor import Monitor as Monitor

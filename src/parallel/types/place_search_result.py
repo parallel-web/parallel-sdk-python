@@ -1,10 +1,11 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 from typing_extensions import Literal
 
 from .._models import BaseModel
 from .weekly_hours import WeeklyHours
+from .image_search_result import ImageSearchResult
 
 __all__ = ["PlaceSearchResult"]
 
@@ -23,6 +24,12 @@ class PlaceSearchResult(BaseModel):
 
     distance_km: Optional[float] = None
     """Distance from the search center."""
+
+    images: Optional[List[ImageSearchResult]] = None
+    """Photos of the place found on public pages, best first.
+
+    Omitted when none were found.
+    """
 
     latitude: Optional[float] = None
     """Place latitude."""

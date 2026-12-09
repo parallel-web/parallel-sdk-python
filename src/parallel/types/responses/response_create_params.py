@@ -6,6 +6,7 @@ from typing import Dict, Union, Iterable, Optional
 from typing_extensions import Literal, Required, TypeAlias, TypedDict
 
 from ..._types import SequenceNotStr
+from ..fetch_policy_param import FetchPolicyParam
 
 __all__ = [
     "ResponseCreateParamsBase",
@@ -63,6 +64,9 @@ class ResponseCreateParamsBase(TypedDict, total=False):
     `medium` (the default) or `high`. A partner name must not collide with an `mcp`
     tool's `server_label`.
     """
+
+    fetch_policy: Optional[FetchPolicyParam]
+    """Policy for live fetching web results."""
 
     instructions: Optional[str]
     """System instructions for the model."""

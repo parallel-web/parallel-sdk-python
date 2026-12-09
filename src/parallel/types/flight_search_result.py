@@ -16,9 +16,9 @@ class FlightSearchResult(BaseModel):
 
     url: str
     """
-    A page on the marketing airline's website where the itinerary can be booked: the
-    airline's search results for this trip, or its home page when no search link is
-    known.
+    A page on the website of an airline that sells the itinerary: its search results
+    for this trip, or its home page when no search link is known. With
+    `include_airlines`, a listed airline is chosen when it sells the whole trip.
     """
 
     inbound: Optional[FlightLegResult] = None

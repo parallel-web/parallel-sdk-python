@@ -10,7 +10,9 @@ __all__ = ["ProductSearchResult"]
 
 
 class ProductSearchResult(BaseModel):
-    """One product at one store, linked to the store's product page."""
+    """
+    One product at one store, and alternative variations and stores for the same product.
+    """
 
     title: str
 

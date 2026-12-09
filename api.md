@@ -3,8 +3,10 @@
 ```python
 from parallel.types import (
     AdvancedVerticalSearchSettings,
+    CoordinatesLocation,
     ErrorObject,
     ErrorResponse,
+    NamedPlaceLocation,
     SourcePolicy,
     Warning,
 )

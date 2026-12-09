@@ -61,7 +61,7 @@ class PlacesResource(SyncAPIResource):
         advanced_settings: Optional[AdvancedVerticalSearchSettings] | Omit = omit,
         client_model: Optional[str] | Omit = omit,
         latitude: Optional[float] | Omit = omit,
-        location: Optional[str] | Omit = omit,
+        location: Optional[place_search_params.Location] | Omit = omit,
         longitude: Optional[float] | Omit = omit,
         max_distance_km: Optional[float] | Omit = omit,
         max_results: Optional[int] | Omit = omit,
@@ -85,12 +85,13 @@ class PlacesResource(SyncAPIResource):
 
           client_model: The model generating this request and consuming the results.
 
-          latitude: Search center latitude; set with `longitude`.
+          latitude: Deprecated: use `location.latitude`.
 
-          location: Where to search: a city, neighborhood, address or postal code. Set this,
-              `latitude` and `longitude`, or both; a request with neither is rejected.
+          location: Where to search: a location named in a known country, or the search center's
+              coordinates. Set coordinates only when they are known, never estimated.
+              Required. The string form, a place name without a country, is deprecated.
 
-          longitude: Search center longitude; set with `latitude`.
+          longitude: Deprecated: use `location.longitude`.
 
           max_distance_km: Only places within this many km of the search center. Defaults to the size of
               `location` when it is a city or postal code, else 25.
@@ -176,7 +177,7 @@ class AsyncPlacesResource(AsyncAPIResource):
         advanced_settings: Optional[AdvancedVerticalSearchSettings] | Omit = omit,
         client_model: Optional[str] | Omit = omit,
         latitude: Optional[float] | Omit = omit,
-        location: Optional[str] | Omit = omit,
+        location: Optional[place_search_params.Location] | Omit = omit,
         longitude: Optional[float] | Omit = omit,
         max_distance_km: Optional[float] | Omit = omit,
         max_results: Optional[int] | Omit = omit,
@@ -200,12 +201,13 @@ class AsyncPlacesResource(AsyncAPIResource):
 
           client_model: The model generating this request and consuming the results.
 
-          latitude: Search center latitude; set with `longitude`.
+          latitude: Deprecated: use `location.latitude`.
 
-          location: Where to search: a city, neighborhood, address or postal code. Set this,
-              `latitude` and `longitude`, or both; a request with neither is rejected.
+          location: Where to search: a location named in a known country, or the search center's
+              coordinates. Set coordinates only when they are known, never estimated.
+              Required. The string form, a place name without a country, is deprecated.
 
-          longitude: Search center longitude; set with `latitude`.
+          longitude: Deprecated: use `location.longitude`.
 
           max_distance_km: Only places within this many km of the search center. Defaults to the size of
               `location` when it is a city or postal code, else 25.

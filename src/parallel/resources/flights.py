@@ -112,7 +112,7 @@ class FlightsResource(SyncAPIResource):
 
           exclude_airlines: Never these airlines. Not combinable with include_airlines.
 
-          include_airlines: Only these airlines.
+          include_airlines: Only flights these airlines market or sell as a codeshare.
 
           max_duration_minutes: Longest total travel time per direction.
 
@@ -271,7 +271,7 @@ class AsyncFlightsResource(AsyncAPIResource):
 
           exclude_airlines: Never these airlines. Not combinable with include_airlines.
 
-          include_airlines: Only these airlines.
+          include_airlines: Only flights these airlines market or sell as a codeshare.
 
           max_duration_minutes: Longest total travel time per direction.
 

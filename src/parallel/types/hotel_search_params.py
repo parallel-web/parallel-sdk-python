@@ -4,12 +4,14 @@ from __future__ import annotations
 
 from typing import List, Union, Iterable, Optional
 from datetime import date
-from typing_extensions import Literal, Required, Annotated, TypedDict
+from typing_extensions import Literal, Required, Annotated, TypeAlias, TypedDict
 
 from .._utils import PropertyInfo
+from .shared_params.coordinates_location import CoordinatesLocation
+from .shared_params.named_place_location import NamedPlaceLocation
 from .shared_params.advanced_vertical_search_settings import AdvancedVerticalSearchSettings
 
-__all__ = ["HotelSearchParams"]
+__all__ = ["HotelSearchParams", "Location"]
 
 
 class HotelSearchParams(TypedDict, total=False):
@@ -19,8 +21,13 @@ class HotelSearchParams(TypedDict, total=False):
     check_out_date: Required[Annotated[Union[str, date], PropertyInfo(format="iso8601")]]
     """Check-out date, `YYYY-MM-DD`. At most 30 nights after `check_in_date`."""
 
-    location: Required[str]
-    """Where to stay: a city, neighborhood, landmark or address."""
+    location: Required[Location]
+    """
+    Where to stay: a location named in a known country, such as a city,
+    neighborhood, landmark, address or one hotel's name, or the coordinates to stay
+    near. Set coordinates only when they are known, never estimated. The string
+    form, a place name without a country, is deprecated.
+    """
 
     adults: int
     """Adult guests."""
@@ -76,3 +83,6 @@ class HotelSearchParams(TypedDict, total=False):
     `relevance` (default), `price` (lowest nightly price first) or `rating` (highest
     first).
     """
+
+
+Location: TypeAlias = Union[NamedPlaceLocation, CoordinatesLocation, str]

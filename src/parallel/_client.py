@@ -475,6 +475,15 @@ class Parallel(SyncAPIClient):
         """
         Searches the web.
 
+        Comparing Parallel with another search API?
+        [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel)
+        maps each provider's settings to Parallel. Before you build an eval harness,
+        read
+        [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search),
+        especially its
+        [Common pitfalls](https://docs.parallel.ai/search/evaluating-search#common-pitfalls):
+        don't send the same text as `objective` and as the only `search_queries` entry.
+
         Args:
           search_queries: Concise keyword search queries, 3-6 words each. At least one query is required,
               provide 2-3 for best results. Used together with objective to focus results on
@@ -951,6 +960,15 @@ class AsyncParallel(AsyncAPIClient):
     ) -> SearchResult:
         """
         Searches the web.
+
+        Comparing Parallel with another search API?
+        [Migrate to Parallel Search](https://docs.parallel.ai/search/migrate-to-parallel)
+        maps each provider's settings to Parallel. Before you build an eval harness,
+        read
+        [How to Eval Parallel Search](https://docs.parallel.ai/search/evaluating-search),
+        especially its
+        [Common pitfalls](https://docs.parallel.ai/search/evaluating-search#common-pitfalls):
+        don't send the same text as `objective` and as the only `search_queries` entry.
 
         Args:
           search_queries: Concise keyword search queries, 3-6 words each. At least one query is required,

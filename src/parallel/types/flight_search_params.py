@@ -49,7 +49,7 @@ class FlightSearchParams(TypedDict, total=False):
     """Never these airlines. Not combinable with include_airlines."""
 
     include_airlines: SequenceNotStr[str]
-    """Only these airlines."""
+    """Only flights these airlines market or sell as a codeshare."""
 
     infants_in_seat: int
 

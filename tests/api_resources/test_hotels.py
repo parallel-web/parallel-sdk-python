@@ -23,7 +23,10 @@ class TestHotels:
         hotel = client.hotels.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         )
         assert_matches_type(HotelSearchResponse, hotel, path=["response"])
 
@@ -32,7 +35,10 @@ class TestHotels:
         hotel = client.hotels.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
             adults=1,
             advanced_settings={"max_results": 1},
             children_ages=[0],
@@ -56,7 +62,10 @@ class TestHotels:
         response = client.hotels.with_raw_response.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         )
 
         assert response.is_closed is True
@@ -69,7 +78,10 @@ class TestHotels:
         with client.hotels.with_streaming_response.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -90,7 +102,10 @@ class TestAsyncHotels:
         hotel = await async_client.hotels.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         )
         assert_matches_type(HotelSearchResponse, hotel, path=["response"])
 
@@ -99,7 +114,10 @@ class TestAsyncHotels:
         hotel = await async_client.hotels.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
             adults=1,
             advanced_settings={"max_results": 1},
             children_ages=[0],
@@ -123,7 +141,10 @@ class TestAsyncHotels:
         response = await async_client.hotels.with_raw_response.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         )
 
         assert response.is_closed is True
@@ -136,7 +157,10 @@ class TestAsyncHotels:
         async with async_client.hotels.with_streaming_response.search(
             check_in_date=parse_date("2019-12-27"),
             check_out_date=parse_date("2019-12-27"),
-            location="Lisbon",
+            location={
+                "country_code": "JP",
+                "near": "Shinjuku, Tokyo",
+            },
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
