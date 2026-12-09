@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.7.0...v1.8.0) (2026-12-09)
+
+
+### Features
+
+* location objects for places and hotels, place images, offer fields ([1218013](https://github.com/parallel-web/parallel-sdk-python/commit/121801393f7aada48f713897bd7a394bfc4bfcd0))
+
 ## [1.7.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.6.0...v1.7.0) (2026-12-03)
 
 
