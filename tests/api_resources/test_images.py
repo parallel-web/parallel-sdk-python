@@ -31,6 +31,10 @@ class TestImages:
             advanced_settings={
                 "location": "us",
                 "max_results": 1,
+                "source_policy": {
+                    "exclude_domains": ["reddit.com", "youtube.com/shorts", ".ai"],
+                    "include_domains": ["wikipedia.org", "docs.python.org/3", ".edu"],
+                },
             },
             client_model="claude-opus-4-7",
             mode="fast",
@@ -83,6 +87,10 @@ class TestAsyncImages:
             advanced_settings={
                 "location": "us",
                 "max_results": 1,
+                "source_policy": {
+                    "exclude_domains": ["reddit.com", "youtube.com/shorts", ".ai"],
+                    "include_domains": ["wikipedia.org", "docs.python.org/3", ".edu"],
+                },
             },
             client_model="claude-opus-4-7",
             mode="fast",

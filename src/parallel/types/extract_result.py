@@ -22,6 +22,12 @@ class ExtractResult(BaseModel):
     the start of the UTC day. Null when unknown.
     """
 
+    final_url: Optional[str] = None
+    """The page the content was read from.
+
+    Present only in advanced mode, when that page is not `url`.
+    """
+
     full_content: Optional[str] = None
     """Full content from the URL formatted as markdown, if requested."""
 

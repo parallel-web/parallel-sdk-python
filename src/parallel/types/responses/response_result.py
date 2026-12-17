@@ -449,8 +449,14 @@ Output: TypeAlias = Annotated[
 class Error(BaseModel):
     """Details of a failed response."""
 
-    code: Literal["server_error"]
-    """Error code; currently always "server_error"."""
+    code: Literal["server_error", "billing_error", "invalid_request", "batch_expired"]
+    """Why the request failed.
+
+    After `server_error`, a retry can succeed. Any other code needs a change first:
+    after `billing_error`, add credit or raise the spend limit; after
+    `invalid_request`, change the request. `batch_expired` applies to batch items
+    only: the batch expired before the item ran.
+    """
 
     message: str
 

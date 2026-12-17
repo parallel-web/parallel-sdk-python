@@ -60,8 +60,6 @@ class FlightsResource(SyncAPIResource):
         self,
         *,
         departure_date: Union[str, date],
-        destinations: SequenceNotStr[str],
-        origins: SequenceNotStr[str],
         adults: int | Omit = omit,
         advanced_settings: Optional[AdvancedFlightSearchSettingsParam] | Omit = omit,
         arrival_hours: Optional[HourWindowParam] | Omit = omit,
@@ -70,6 +68,8 @@ class FlightsResource(SyncAPIResource):
         client_model: Optional[str] | Omit = omit,
         currency: str | Omit = omit,
         departure_hours: Optional[HourWindowParam] | Omit = omit,
+        destination: Optional[str] | Omit = omit,
+        destinations: Optional[SequenceNotStr[str]] | Omit = omit,
         exclude_airlines: SequenceNotStr[str] | Omit = omit,
         include_airlines: SequenceNotStr[str] | Omit = omit,
         infants_in_seat: int | Omit = omit,
@@ -78,6 +78,8 @@ class FlightsResource(SyncAPIResource):
         max_price: Optional[int] | Omit = omit,
         max_stops: Optional[int] | Omit = omit,
         mode: Optional[Literal["advanced"]] | Omit = omit,
+        origin: Optional[str] | Omit = omit,
+        origins: Optional[SequenceNotStr[str]] | Omit = omit,
         return_arrival_hours: Optional[HourWindowParam] | Omit = omit,
         return_date: Union[str, date, None] | Omit = omit,
         return_hours: Optional[HourWindowParam] | Omit = omit,
@@ -96,10 +98,6 @@ class FlightsResource(SyncAPIResource):
         Args:
           departure_date: Outbound date, YYYY-MM-DD.
 
-          destinations: Arrival airports; any of them may be used.
-
-          origins: Departure airports; any of them may be used.
-
           advanced_settings: Result count.
 
           arrival_hours: Local hours, inclusive.
@@ -109,6 +107,10 @@ class FlightsResource(SyncAPIResource):
           currency: ISO 4217 currency of `max_price` and of result prices.
 
           departure_hours: Local hours, inclusive.
+
+          destination: IATA airport or metro code, e.g. `SFO` or `NYC`.
+
+          destinations: Deprecated: use `destination`.
 
           exclude_airlines: Never these airlines. Not combinable with include_airlines.
 
@@ -122,6 +124,10 @@ class FlightsResource(SyncAPIResource):
           max_stops: 0 for nonstop only; at most 2.
 
           mode: `advanced` (default): live fares.
+
+          origin: IATA airport or metro code, e.g. `SFO` or `NYC`.
+
+          origins: Deprecated: use `origin`.
 
           return_arrival_hours: Local hours, inclusive.
 
@@ -153,8 +159,6 @@ class FlightsResource(SyncAPIResource):
             body=maybe_transform(
                 {
                     "departure_date": departure_date,
-                    "destinations": destinations,
-                    "origins": origins,
                     "adults": adults,
                     "advanced_settings": advanced_settings,
                     "arrival_hours": arrival_hours,
@@ -163,6 +167,8 @@ class FlightsResource(SyncAPIResource):
                     "client_model": client_model,
                     "currency": currency,
                     "departure_hours": departure_hours,
+                    "destination": destination,
+                    "destinations": destinations,
                     "exclude_airlines": exclude_airlines,
                     "include_airlines": include_airlines,
                     "infants_in_seat": infants_in_seat,
@@ -171,6 +177,8 @@ class FlightsResource(SyncAPIResource):
                     "max_price": max_price,
                     "max_stops": max_stops,
                     "mode": mode,
+                    "origin": origin,
+                    "origins": origins,
                     "return_arrival_hours": return_arrival_hours,
                     "return_date": return_date,
                     "return_hours": return_hours,
@@ -219,8 +227,6 @@ class AsyncFlightsResource(AsyncAPIResource):
         self,
         *,
         departure_date: Union[str, date],
-        destinations: SequenceNotStr[str],
-        origins: SequenceNotStr[str],
         adults: int | Omit = omit,
         advanced_settings: Optional[AdvancedFlightSearchSettingsParam] | Omit = omit,
         arrival_hours: Optional[HourWindowParam] | Omit = omit,
@@ -229,6 +235,8 @@ class AsyncFlightsResource(AsyncAPIResource):
         client_model: Optional[str] | Omit = omit,
         currency: str | Omit = omit,
         departure_hours: Optional[HourWindowParam] | Omit = omit,
+        destination: Optional[str] | Omit = omit,
+        destinations: Optional[SequenceNotStr[str]] | Omit = omit,
         exclude_airlines: SequenceNotStr[str] | Omit = omit,
         include_airlines: SequenceNotStr[str] | Omit = omit,
         infants_in_seat: int | Omit = omit,
@@ -237,6 +245,8 @@ class AsyncFlightsResource(AsyncAPIResource):
         max_price: Optional[int] | Omit = omit,
         max_stops: Optional[int] | Omit = omit,
         mode: Optional[Literal["advanced"]] | Omit = omit,
+        origin: Optional[str] | Omit = omit,
+        origins: Optional[SequenceNotStr[str]] | Omit = omit,
         return_arrival_hours: Optional[HourWindowParam] | Omit = omit,
         return_date: Union[str, date, None] | Omit = omit,
         return_hours: Optional[HourWindowParam] | Omit = omit,
@@ -255,10 +265,6 @@ class AsyncFlightsResource(AsyncAPIResource):
         Args:
           departure_date: Outbound date, YYYY-MM-DD.
 
-          destinations: Arrival airports; any of them may be used.
-
-          origins: Departure airports; any of them may be used.
-
           advanced_settings: Result count.
 
           arrival_hours: Local hours, inclusive.
@@ -268,6 +274,10 @@ class AsyncFlightsResource(AsyncAPIResource):
           currency: ISO 4217 currency of `max_price` and of result prices.
 
           departure_hours: Local hours, inclusive.
+
+          destination: IATA airport or metro code, e.g. `SFO` or `NYC`.
+
+          destinations: Deprecated: use `destination`.
 
           exclude_airlines: Never these airlines. Not combinable with include_airlines.
 
@@ -281,6 +291,10 @@ class AsyncFlightsResource(AsyncAPIResource):
           max_stops: 0 for nonstop only; at most 2.
 
           mode: `advanced` (default): live fares.
+
+          origin: IATA airport or metro code, e.g. `SFO` or `NYC`.
+
+          origins: Deprecated: use `origin`.
 
           return_arrival_hours: Local hours, inclusive.
 
@@ -312,8 +326,6 @@ class AsyncFlightsResource(AsyncAPIResource):
             body=await async_maybe_transform(
                 {
                     "departure_date": departure_date,
-                    "destinations": destinations,
-                    "origins": origins,
                     "adults": adults,
                     "advanced_settings": advanced_settings,
                     "arrival_hours": arrival_hours,
@@ -322,6 +334,8 @@ class AsyncFlightsResource(AsyncAPIResource):
                     "client_model": client_model,
                     "currency": currency,
                     "departure_hours": departure_hours,
+                    "destination": destination,
+                    "destinations": destinations,
                     "exclude_airlines": exclude_airlines,
                     "include_airlines": include_airlines,
                     "infants_in_seat": infants_in_seat,
@@ -330,6 +344,8 @@ class AsyncFlightsResource(AsyncAPIResource):
                     "max_price": max_price,
                     "max_stops": max_stops,
                     "mode": mode,
+                    "origin": origin,
+                    "origins": origins,
                     "return_arrival_hours": return_arrival_hours,
                     "return_date": return_date,
                     "return_hours": return_hours,

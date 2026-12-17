@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from typing import Optional
-from typing_extensions import Required, TypedDict
+from typing_extensions import Literal, Required, TypedDict
 
 from .._types import SequenceNotStr
 from .advanced_extract_settings_param import AdvancedExtractSettingsParam
@@ -30,6 +30,15 @@ class ClientExtractParams(TypedDict, total=False):
 
     max_chars_total: Optional[int]
     """Upper bound on total characters across excerpts from all extracted results."""
+
+    mode: Literal["fast", "advanced"]
+    """Extract mode.
+
+    `fast` reads each page as loaded. `advanced` also interacts with the page, such
+    as clicking, filling forms, or paginating, when needed to reach the content the
+    objective asks for. Defaults to `fast`. See
+    https://docs.parallel.ai/extract/modes.
+    """
 
     objective: Optional[str]
     """

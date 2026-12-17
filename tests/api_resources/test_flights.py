@@ -22,8 +22,6 @@ class TestFlights:
     def test_method_search(self, client: Parallel) -> None:
         flight = client.flights.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         )
         assert_matches_type(FlightSearchResponse, flight, path=["response"])
 
@@ -31,8 +29,6 @@ class TestFlights:
     def test_method_search_with_all_params(self, client: Parallel) -> None:
         flight = client.flights.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
             adults=1,
             advanced_settings={"max_results": 1},
             arrival_hours={
@@ -47,6 +43,8 @@ class TestFlights:
                 "earliest": 0,
                 "latest": 0,
             },
+            destination="SEW",
+            destinations=["SEW"],
             exclude_airlines=["21"],
             include_airlines=["21"],
             infants_in_seat=0,
@@ -55,6 +53,8 @@ class TestFlights:
             max_price=1,
             max_stops=0,
             mode="advanced",
+            origin="SEW",
+            origins=["SEW"],
             return_arrival_hours={
                 "earliest": 0,
                 "latest": 0,
@@ -73,8 +73,6 @@ class TestFlights:
     def test_raw_response_search(self, client: Parallel) -> None:
         response = client.flights.with_raw_response.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         )
 
         assert response.is_closed is True
@@ -86,8 +84,6 @@ class TestFlights:
     def test_streaming_response_search(self, client: Parallel) -> None:
         with client.flights.with_streaming_response.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"
@@ -107,8 +103,6 @@ class TestAsyncFlights:
     async def test_method_search(self, async_client: AsyncParallel) -> None:
         flight = await async_client.flights.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         )
         assert_matches_type(FlightSearchResponse, flight, path=["response"])
 
@@ -116,8 +110,6 @@ class TestAsyncFlights:
     async def test_method_search_with_all_params(self, async_client: AsyncParallel) -> None:
         flight = await async_client.flights.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
             adults=1,
             advanced_settings={"max_results": 1},
             arrival_hours={
@@ -132,6 +124,8 @@ class TestAsyncFlights:
                 "earliest": 0,
                 "latest": 0,
             },
+            destination="SEW",
+            destinations=["SEW"],
             exclude_airlines=["21"],
             include_airlines=["21"],
             infants_in_seat=0,
@@ -140,6 +134,8 @@ class TestAsyncFlights:
             max_price=1,
             max_stops=0,
             mode="advanced",
+            origin="SEW",
+            origins=["SEW"],
             return_arrival_hours={
                 "earliest": 0,
                 "latest": 0,
@@ -158,8 +154,6 @@ class TestAsyncFlights:
     async def test_raw_response_search(self, async_client: AsyncParallel) -> None:
         response = await async_client.flights.with_raw_response.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         )
 
         assert response.is_closed is True
@@ -171,8 +165,6 @@ class TestAsyncFlights:
     async def test_streaming_response_search(self, async_client: AsyncParallel) -> None:
         async with async_client.flights.with_streaming_response.search(
             departure_date=parse_date("2019-12-27"),
-            destinations=["SEW"],
-            origins=["SEW"],
         ) as response:
             assert not response.is_closed
             assert response.http_request.headers.get("X-Stainless-Lang") == "python"

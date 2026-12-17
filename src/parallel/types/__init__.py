@@ -95,6 +95,7 @@ from .task_group_create_params import TaskGroupCreateParams as TaskGroupCreatePa
 from .task_group_events_params import TaskGroupEventsParams as TaskGroupEventsParams
 from .task_run_events_response import TaskRunEventsResponse as TaskRunEventsResponse
 from .advanced_monitor_settings import AdvancedMonitorSettings as AdvancedMonitorSettings
+from .image_source_policy_param import ImageSourcePolicyParam as ImageSourcePolicyParam
 from .monitor_event_stream_event import MonitorEventStreamEvent as MonitorEventStreamEvent
 from .paginated_monitor_response import PaginatedMonitorResponse as PaginatedMonitorResponse
 from .task_group_add_runs_params import TaskGroupAddRunsParams as TaskGroupAddRunsParams

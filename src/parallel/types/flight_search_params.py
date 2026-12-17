@@ -18,12 +18,6 @@ class FlightSearchParams(TypedDict, total=False):
     departure_date: Required[Annotated[Union[str, date], PropertyInfo(format="iso8601")]]
     """Outbound date, YYYY-MM-DD."""
 
-    destinations: Required[SequenceNotStr[str]]
-    """Arrival airports; any of them may be used."""
-
-    origins: Required[SequenceNotStr[str]]
-    """Departure airports; any of them may be used."""
-
     adults: int
 
     advanced_settings: Optional[AdvancedFlightSearchSettingsParam]
@@ -44,6 +38,12 @@ class FlightSearchParams(TypedDict, total=False):
 
     departure_hours: Optional[HourWindowParam]
     """Local hours, inclusive."""
+
+    destination: Optional[str]
+    """IATA airport or metro code, e.g. `SFO` or `NYC`."""
+
+    destinations: Optional[SequenceNotStr[str]]
+    """Deprecated: use `destination`."""
 
     exclude_airlines: SequenceNotStr[str]
     """Never these airlines. Not combinable with include_airlines."""
@@ -69,6 +69,12 @@ class FlightSearchParams(TypedDict, total=False):
 
     mode: Optional[Literal["advanced"]]
     """`advanced` (default): live fares."""
+
+    origin: Optional[str]
+    """IATA airport or metro code, e.g. `SFO` or `NYC`."""
+
+    origins: Optional[SequenceNotStr[str]]
+    """Deprecated: use `origin`."""
 
     return_arrival_hours: Optional[HourWindowParam]
     """Local hours, inclusive."""

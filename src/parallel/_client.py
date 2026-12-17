@@ -390,6 +390,7 @@ class Parallel(SyncAPIClient):
         advanced_settings: Optional[AdvancedExtractSettingsParam] | Omit = omit,
         client_model: Optional[str] | Omit = omit,
         max_chars_total: Optional[int] | Omit = omit,
+        mode: Literal["fast", "advanced"] | Omit = omit,
         objective: Optional[str] | Omit = omit,
         search_queries: Optional[SequenceNotStr[str]] | Omit = omit,
         session_id: Optional[str] | Omit = omit,
@@ -415,6 +416,11 @@ class Parallel(SyncAPIClient):
               optimizations and tailors default settings for the model's capabilities.
 
           max_chars_total: Upper bound on total characters across excerpts from all extracted results.
+
+          mode: Extract mode. `fast` reads each page as loaded. `advanced` also interacts with
+              the page, such as clicking, filling forms, or paginating, when needed to reach
+              the content the objective asks for. Defaults to `fast`. See
+              https://docs.parallel.ai/extract/modes.
 
           objective: As in SearchRequest, a natural-language description of the underlying question
               or goal driving the request. Used together with search_queries to focus excerpts
@@ -443,6 +449,7 @@ class Parallel(SyncAPIClient):
                     "advanced_settings": advanced_settings,
                     "client_model": client_model,
                     "max_chars_total": max_chars_total,
+                    "mode": mode,
                     "objective": objective,
                     "search_queries": search_queries,
                     "session_id": session_id,
@@ -876,6 +883,7 @@ class AsyncParallel(AsyncAPIClient):
         advanced_settings: Optional[AdvancedExtractSettingsParam] | Omit = omit,
         client_model: Optional[str] | Omit = omit,
         max_chars_total: Optional[int] | Omit = omit,
+        mode: Literal["fast", "advanced"] | Omit = omit,
         objective: Optional[str] | Omit = omit,
         search_queries: Optional[SequenceNotStr[str]] | Omit = omit,
         session_id: Optional[str] | Omit = omit,
@@ -901,6 +909,11 @@ class AsyncParallel(AsyncAPIClient):
               optimizations and tailors default settings for the model's capabilities.
 
           max_chars_total: Upper bound on total characters across excerpts from all extracted results.
+
+          mode: Extract mode. `fast` reads each page as loaded. `advanced` also interacts with
+              the page, such as clicking, filling forms, or paginating, when needed to reach
+              the content the objective asks for. Defaults to `fast`. See
+              https://docs.parallel.ai/extract/modes.
 
           objective: As in SearchRequest, a natural-language description of the underlying question
               or goal driving the request. Used together with search_queries to focus excerpts
@@ -929,6 +942,7 @@ class AsyncParallel(AsyncAPIClient):
                     "advanced_settings": advanced_settings,
                     "client_model": client_model,
                     "max_chars_total": max_chars_total,
+                    "mode": mode,
                     "objective": objective,
                     "search_queries": search_queries,
                     "session_id": session_id,

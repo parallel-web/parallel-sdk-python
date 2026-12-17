@@ -99,6 +99,7 @@ from parallel.types import (
     ImageSearchRequest,
     ImageSearchResponse,
     ImageSearchResult,
+    ImageSourcePolicy,
 )
 ```
 

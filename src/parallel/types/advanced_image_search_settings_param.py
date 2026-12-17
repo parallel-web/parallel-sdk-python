@@ -5,6 +5,8 @@ from __future__ import annotations
 from typing import Optional
 from typing_extensions import TypedDict
 
+from .image_source_policy_param import ImageSourcePolicyParam
+
 __all__ = ["AdvancedImageSearchSettingsParam"]
 
 
@@ -19,4 +21,10 @@ class AdvancedImageSearchSettingsParam(TypedDict, total=False):
 
     Defaults to 10; values above the mode's maximum are reduced to it, with a
     warning.
+    """
+
+    source_policy: Optional[ImageSourcePolicyParam]
+    """
+    Search's source policy without `after_date`: image results carry no publication
+    date.
     """
