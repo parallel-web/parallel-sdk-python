@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.8.0...v1.9.0) (2026-12-17)
+
+
+### Features
+
+* add image source_policy, flight origin, extract mode ([6a63702](https://github.com/parallel-web/parallel-sdk-python/commit/6a63702b3f700602ce286be38f599da4f0082f81))
+
 ## [1.8.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.7.0...v1.8.0) (2026-12-09)
 
 
