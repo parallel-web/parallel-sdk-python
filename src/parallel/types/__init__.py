@@ -41,6 +41,7 @@ from .run_input_param import RunInputParam as RunInputParam
 from .task_run_result import TaskRunResult as TaskRunResult
 from .task_spec_param import TaskSpecParam as TaskSpecParam
 from .extract_response import ExtractResponse as ExtractResponse
+from .flight_codeshare import FlightCodeshare as FlightCodeshare
 from .mcp_server_param import McpServerParam as McpServerParam
 from .auto_schema_param import AutoSchemaParam as AutoSchemaParam
 from .decision_response import DecisionResponse as DecisionResponse
@@ -66,6 +67,7 @@ from .flight_search_result import FlightSearchResult as FlightSearchResult
 from .task_run_json_output import TaskRunJsonOutput as TaskRunJsonOutput
 from .task_run_text_output import TaskRunTextOutput as TaskRunTextOutput
 from .client_extract_params import ClientExtractParams as ClientExtractParams
+from .flight_codeshare_fare import FlightCodeshareFare as FlightCodeshareFare
 from .flight_layover_result import FlightLayoverResult as FlightLayoverResult
 from .flight_segment_result import FlightSegmentResult as FlightSegmentResult
 from .hotel_search_response import HotelSearchResponse as HotelSearchResponse

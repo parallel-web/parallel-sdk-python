@@ -1,9 +1,10 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 
 from .._models import BaseModel
 from .flight_leg_result import FlightLegResult
+from .flight_codeshare_fare import FlightCodeshareFare
 
 __all__ = ["FlightSearchResult"]
 
@@ -19,6 +20,12 @@ class FlightSearchResult(BaseModel):
     A page on the website of an airline that sells the itinerary: its search results
     for this trip, or its home page when no search link is known. With
     `include_airlines`, a listed airline is chosen when it sells the whole trip.
+    """
+
+    codeshare_fares: Optional[List[FlightCodeshareFare]] = None
+    """
+    Fares for the same flights under other airlines' flight numbers, cheapest first,
+    when known.
     """
 
     inbound: Optional[FlightLegResult] = None

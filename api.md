@@ -63,6 +63,8 @@ Types:
 ```python
 from parallel.types import (
     AdvancedFlightSearchSettings,
+    FlightCodeshare,
+    FlightCodeshareFare,
     FlightLayoverResult,
     FlightLegResult,
     FlightSearchRequest,

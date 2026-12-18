@@ -24,7 +24,12 @@ class AdvancedImageSearchSettingsParam(TypedDict, total=False):
     """
 
     source_policy: Optional[ImageSourcePolicyParam]
-    """
-    Search's source policy without `after_date`: image results carry no publication
-    date.
+    """Source policy for image search results.
+
+    Entries follow Search's domain and path rules. The page an image appears on
+    (`source_page_url`) must match include_domains, when set, and must not match
+    exclude_domains. The image file (`image_url`) must not match exclude_domains
+    either; include_domains does not apply to it, since image files often sit on a
+    CDN. `site:` and `-site:` operators that cover the whole request join the
+    policy. There is no `after_date`: image results carry no publication date.
     """

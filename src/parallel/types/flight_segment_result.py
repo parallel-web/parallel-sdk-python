@@ -1,8 +1,9 @@
 # File generated from our OpenAPI spec by Stainless. See CONTRIBUTING.md for details.
 
-from typing import Optional
+from typing import List, Optional
 
 from .._models import BaseModel
+from .flight_codeshare import FlightCodeshare
 
 __all__ = ["FlightSegmentResult"]
 
@@ -26,6 +27,12 @@ class FlightSegmentResult(BaseModel):
     """Marketing flight number, e.g. `BA 301`."""
 
     aircraft: Optional[str] = None
+
+    also_sold_as: Optional[List[FlightCodeshare]] = None
+    """This flight as other airlines sell it (codeshares), when known.
+
+    An empty list does not rule one out.
+    """
 
     cabin: Optional[str] = None
     """The cabin as listed."""
