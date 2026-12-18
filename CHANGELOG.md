@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.9.0...v1.10.0) (2026-12-18)
+
+
+### Features
+
+* sync OpenAPI spec (flight codeshare sellers and fares) ([11b52f0](https://github.com/parallel-web/parallel-sdk-python/commit/11b52f08b62910e2dc8f093efb3825db25cb067e))
+
 ## [1.9.0](https://github.com/parallel-web/parallel-sdk-python/compare/v1.8.0...v1.9.0) (2026-12-17)
 
 
