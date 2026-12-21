@@ -37,13 +37,14 @@ def is_text_schema_param(schema: object) -> TypeGuard[TextSchemaParam]:
     if not is_dict(schema):
         return False
 
-    if not set(TextSchemaParam.__annotations__.keys()) == set(schema.keys()):
+    if not set(schema.keys()).issubset(TextSchemaParam.__annotations__):
         return False
 
     if not schema.get("type") == "text":
         return False
 
-    return is_str(schema.get("description"))
+    description = schema.get("description")
+    return description is None or is_str(description)
 
 
 def _is_schema_param(schema: object) -> TypeGuard[OutputSchema | InputSchema]:
