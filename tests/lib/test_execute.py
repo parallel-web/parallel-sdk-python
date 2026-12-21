@@ -1,13 +1,15 @@
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List
+import json
+from typing import Any, Dict, List, Type, Union
 
 import httpx
 import pytest
 from respx import MockRouter
 
 from parallel import Parallel, AsyncParallel
+from parallel.types.text_schema_param import TextSchemaParam
 
 base_url = os.environ.get("TEST_API_BASE_URL", "http://127.0.0.1:4010")
 
@@ -56,3 +58,26 @@ async def test_async_execute_waits_again_when_a_result_wait_ends_unfinished(
     result = await client.task_run.execute(input="q", processor="core", timeout=60)
 
     assert result.output.content == "done"
+
+
+@pytest.mark.parametrize("schema", [{"type": "text"}, {"type": "text", "description": None}])
+@pytest.mark.parametrize("client_type", [Parallel, AsyncParallel])
+@pytest.mark.respx(base_url=base_url)
+async def test_execute_accepts_optional_text_description(
+    respx_mock: MockRouter,
+    schema: TextSchemaParam,
+    client_type: Union[Type[Parallel], Type[AsyncParallel]],
+) -> None:
+    created = respx_mock.post("/v1/tasks/runs").mock(return_value=httpx.Response(202, json=RUN))
+    respx_mock.get("/v1/tasks/runs/trun_1/result").mock(return_value=httpx.Response(200, json=DONE))
+
+    client = client_type(base_url=base_url, api_key="k", max_retries=0)
+    if isinstance(client, AsyncParallel):
+        async with client:
+            result = await client.task_run.execute(input="q", processor="core", output=schema)
+    else:
+        with client:
+            result = client.task_run.execute(input="q", processor="core", output=schema)
+
+    assert result.output.content == "done"
+    assert json.loads(created.calls.last.request.content)["task_spec"]["output_schema"] == schema
